@@ -1,0 +1,29 @@
+{
+  "name": "@hips-ai/pi-provider-hips",
+  "version": "0.1.0",
+  "description": "HIPS (hips.com) as a model provider for Pi",
+  "type": "module",
+  "license": "MIT",
+  "author": "HIPS <engineering@hips.com>",
+  "homepage": "https://hips.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hips-ai/pi-provider-hips.git"
+  },
+  "bugs": "https://github.com/hips-ai/pi-provider-hips/issues",
+  "keywords": ["pi-package", "hips", "inference", "llm", "provider"],
+  "files": ["extensions", "models.json"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "update-models": "node scripts/update-models.mjs"
+  },
+  "pi": {
+    "extensions": ["./extensions/hips.js"]
+  }
+}
