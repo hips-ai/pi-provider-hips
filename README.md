@@ -4,9 +4,7 @@
 
 ## Install
 
-```sh
-pi install npm:@hips-ai/pi-provider-hips
-```
+Not published yet. The install command comes with the first release.
 
 Create your API key at <https://console.hips.com/keys>. Set it as `HIPS_API_KEY`, or run `/login` in Pi and pick HIPS.
 
