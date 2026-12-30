@@ -1,6 +1,72 @@
 [
   {
     "type": "chat",
+    "id": "claude-opus-5-5",
+    "name": "Claude Opus 5.5",
+    "api": "anthropic-messages",
+    "baseUrl": "https://ai.hips.com",
+    "input": [
+      "text",
+      "image"
+    ],
+    "contextWindow": 1000000,
+    "maxTokens": 32000,
+    "cost": {
+      "input": 5.6,
+      "output": 28,
+      "cacheRead": 0.28,
+      "cacheWrite": 7
+    },
+    "reasoning": true,
+    "thinkingLevelMap": {
+      "off": null,
+      "minimal": null,
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": "xhigh",
+      "max": "max"
+    },
+    "compat": {
+      "supportsEagerToolInputStreaming": false,
+      "forceAdaptiveThinking": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "claude-sonnet-5-5",
+    "name": "Claude Sonnet 5.5",
+    "api": "anthropic-messages",
+    "baseUrl": "https://ai.hips.com",
+    "input": [
+      "text",
+      "image"
+    ],
+    "contextWindow": 1000000,
+    "maxTokens": 32000,
+    "cost": {
+      "input": 2.8,
+      "output": 14,
+      "cacheRead": 2.8,
+      "cacheWrite": 2.8
+    },
+    "reasoning": true,
+    "thinkingLevelMap": {
+      "off": null,
+      "minimal": null,
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": "xhigh",
+      "max": "max"
+    },
+    "compat": {
+      "supportsEagerToolInputStreaming": false,
+      "forceAdaptiveThinking": true
+    }
+  },
+  {
+    "type": "chat",
     "id": "deepseek-v4-pro",
     "name": "DeepSeek V4 Pro",
     "input": [
@@ -13,6 +79,10 @@
       "output": 3.64,
       "cacheRead": 0.140002,
       "cacheWrite": 1.82
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
     },
     "reasoning": true,
     "thinkingLevelMap": {
@@ -43,6 +113,10 @@
       "output": 3.64,
       "cacheRead": 0.140002,
       "cacheWrite": 1.82
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
     },
     "reasoning": true,
     "thinkingLevelMap": {
@@ -75,6 +149,10 @@
       "cacheRead": 0.0042,
       "cacheWrite": 0.14
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
     "reasoning": true,
     "thinkingLevelMap": {
       "off": "none",
@@ -105,6 +183,10 @@
       "output": 0.4116,
       "cacheRead": 0.004116,
       "cacheWrite": 0.1372
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
     },
     "reasoning": true,
     "thinkingLevelMap": {
@@ -137,6 +219,44 @@
       "cacheRead": 0.004116,
       "cacheWrite": 0.1372
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
+    "reasoning": true,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
+    },
+    "compat": {
+      "supportsStore": false,
+      "supportsReasoningEffort": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "deepseek-v4.1-flash-1214-uncensored",
+    "name": "DeepSeek V4.1 Flash 1214 Uncensored",
+    "input": [
+      "text"
+    ],
+    "contextWindow": 1048576,
+    "maxTokens": 32000,
+    "cost": {
+      "input": 0.315,
+      "output": 1.26,
+      "cacheRead": 0.0315,
+      "cacheWrite": 0.315
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
     "reasoning": true,
     "thinkingLevelMap": {
       "off": "none",
@@ -168,6 +288,124 @@
       "cacheRead": 0.0098,
       "cacheWrite": 0.098
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
+    "reasoning": false,
+    "compat": {
+      "supportsStore": false
+    }
+  },
+  {
+    "type": "chat",
+    "id": "gemini-carbon-latest",
+    "name": "Gemini Carbon Latest",
+    "input": [
+      "text",
+      "image"
+    ],
+    "contextWindow": 1048576,
+    "maxTokens": 32000,
+    "cost": {
+      "input": 5.6,
+      "output": 28,
+      "cacheRead": 0.28,
+      "cacheWrite": 5.6
+    },
+    "reasoning": true,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": null,
+      "max": null
+    },
+    "compat": {
+      "supportsStore": false,
+      "supportsReasoningEffort": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "gemini-helium",
+    "name": "Gemini Helium",
+    "input": [
+      "text",
+      "image"
+    ],
+    "contextWindow": 1048576,
+    "maxTokens": 32000,
+    "cost": {
+      "input": 2.1,
+      "output": 10.5,
+      "cacheRead": 0.105,
+      "cacheWrite": 2.1
+    },
+    "reasoning": true,
+    "thinkingLevelMap": {
+      "off": null,
+      "minimal": null,
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": null,
+      "max": null
+    },
+    "compat": {
+      "supportsStore": false,
+      "supportsReasoningEffort": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "gemini-nano-banana-3",
+    "name": "Nano Banana 3",
+    "input": [
+      "text",
+      "image"
+    ],
+    "contextWindow": 131072,
+    "maxTokens": 32000,
+    "cost": {
+      "input": 2.1,
+      "output": 10.5,
+      "cacheRead": 2.1,
+      "cacheWrite": 2.1
+    },
+    "reasoning": true,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": null,
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": null
+    },
+    "compat": {
+      "supportsStore": false,
+      "supportsReasoningEffort": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "gemini-neon-latest",
+    "name": "Gemini Neon Latest",
+    "input": [
+      "text",
+      "image"
+    ],
+    "contextWindow": 1048576,
+    "maxTokens": 32000,
+    "cost": {
+      "input": 4.2,
+      "output": 21,
+      "cacheRead": 0.21,
+      "cacheWrite": 4.2
+    },
     "reasoning": false,
     "compat": {
       "supportsStore": false
@@ -188,6 +426,10 @@
       "output": 0.392,
       "cacheRead": 0.01372,
       "cacheWrite": 0.1372
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
     },
     "reasoning": true,
     "thinkingLevelMap": {
@@ -220,6 +462,10 @@
       "cacheRead": 0.003234,
       "cacheWrite": 0.03234
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
     "reasoning": false,
     "compat": {
       "supportsStore": false
@@ -239,6 +485,10 @@
       "output": 3.36,
       "cacheRead": 0.125,
       "cacheWrite": 1.05
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
     },
     "reasoning": true,
     "thinkingLevelMap": {
@@ -271,6 +521,10 @@
       "cacheRead": 0.309402,
       "cacheWrite": 1.666
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
     "reasoning": true,
     "thinkingLevelMap": {
       "off": null,
@@ -300,6 +554,10 @@
       "output": 0.147,
       "cacheRead": 0.00294,
       "cacheWrite": 0.0294
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
     },
     "reasoning": true,
     "thinkingLevelMap": {
@@ -331,6 +589,10 @@
       "cacheRead": 0.001764,
       "cacheWrite": 0.01764
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
     "reasoning": true,
     "thinkingLevelMap": {
       "off": null,
@@ -361,6 +623,10 @@
       "cacheRead": 0.00588,
       "cacheWrite": 0.0588
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
     "reasoning": true,
     "thinkingLevelMap": {
       "off": "none",
@@ -369,6 +635,41 @@
       "medium": null,
       "high": null,
       "xhigh": null,
+      "max": null
+    },
+    "compat": {
+      "supportsStore": false,
+      "supportsReasoningEffort": true
+    }
+  },
+  {
+    "type": "chat",
+    "id": "huihui-qwen3.8-27b-abliterated",
+    "name": "Huihui Qwen3.8 27B abliterated",
+    "input": [
+      "text",
+      "image"
+    ],
+    "contextWindow": 262144,
+    "maxTokens": 32000,
+    "cost": {
+      "input": 0.09114,
+      "output": 0.64974,
+      "cacheRead": 0.009114,
+      "cacheWrite": 0.09114
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
+    "reasoning": true,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": "medium",
+      "high": null,
+      "xhigh": "xhigh",
       "max": null
     },
     "compat": {
@@ -391,6 +692,10 @@
       "output": 10.5,
       "cacheRead": 0.21,
       "cacheWrite": 2.1
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
     },
     "reasoning": true,
     "thinkingLevelMap": {
@@ -423,6 +728,10 @@
       "cacheRead": 0.004536,
       "cacheWrite": 0.5418
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
     "reasoning": true,
     "thinkingLevelMap": {
       "off": "none",
@@ -454,6 +763,10 @@
       "cacheRead": 0.0196,
       "cacheWrite": 0.196
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
     "reasoning": false,
     "compat": {
       "supportsStore": false
@@ -474,6 +787,10 @@
       "output": 0.147,
       "cacheRead": 0.0147,
       "cacheWrite": 0.147
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
     },
     "reasoning": false,
     "compat": {
@@ -496,6 +813,10 @@
       "cacheRead": 0.0294,
       "cacheWrite": 0.294
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
     "reasoning": false,
     "compat": {
       "supportsStore": false
@@ -515,6 +836,10 @@
       "output": 0.588,
       "cacheRead": 0.0147,
       "cacheWrite": 0.147
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
     },
     "reasoning": true,
     "thinkingLevelMap": {
@@ -546,6 +871,10 @@
       "cacheRead": 0.00588,
       "cacheWrite": 0.0588
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
     "reasoning": true,
     "thinkingLevelMap": {
       "off": "none",
@@ -575,6 +904,10 @@
       "output": 0.09408,
       "cacheRead": 0.00196,
       "cacheWrite": 0.0196
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
     },
     "reasoning": true,
     "thinkingLevelMap": {
@@ -606,6 +939,10 @@
       "cacheRead": 0.00882,
       "cacheWrite": 0.0882
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
     "reasoning": false,
     "compat": {
       "supportsStore": false
@@ -626,6 +963,10 @@
       "output": 0.1274,
       "cacheRead": 0.00784,
       "cacheWrite": 0.0784
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
     },
     "reasoning": true,
     "thinkingLevelMap": {
@@ -658,6 +999,10 @@
       "cacheRead": 0.0049,
       "cacheWrite": 0.049
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
     "reasoning": true,
     "thinkingLevelMap": {
       "off": "none",
@@ -689,6 +1034,10 @@
       "cacheRead": 0.003822,
       "cacheWrite": 0.03822
     },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
     "reasoning": true,
     "thinkingLevelMap": {
       "off": "none",
@@ -702,6 +1051,604 @@
     "compat": {
       "supportsStore": false,
       "supportsReasoningEffort": true
+    }
+  },
+  {
+    "type": "image",
+    "id": "bria-3.2",
+    "name": "Bria 3.2",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "bria-blur-background",
+    "name": "Bria Blur Background",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "bria-enhance",
+    "name": "Bria Enhance",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "bria-erase-foreground",
+    "name": "Bria Erase Foreground",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "bria-expand",
+    "name": "Bria Expand",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "bria-remove-background",
+    "name": "Bria Remove Background",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "bria-remove-background-guided",
+    "name": "Bria Remove Background Guided",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "bria-replace-background",
+    "name": "Bria Replace Background",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "clarity-creative",
+    "name": "Clarity Creative",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "clarity-crystal",
+    "name": "Clarity Crystal",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "clarity-flux",
+    "name": "Clarity Flux",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "fibo-2.0",
+    "name": "FIBO 2.0",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "fibo-edit",
+    "name": "FIBO Edit",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "fibo-edit-1.5",
+    "name": "FIBO Edit 1.5",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "flux-1.1-pro",
+    "name": "FLUX 1.1 Pro",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "flux-2-max",
+    "name": "FLUX 2 Max",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "flux-2-pro",
+    "name": "FLUX 2 Pro",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "ming-image-0.2-design",
+    "name": "Ming Image 0.2 Design",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    }
+  },
+  {
+    "type": "image",
+    "id": "nano-banana-2",
+    "name": "Nano Banana 2",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "nano-banana-2-lite",
+    "name": "Nano Banana 2 Lite",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "nano-banana-pro",
+    "name": "Nano Banana Pro",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "p-image",
+    "name": "P-Image",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "p-image-2",
+    "name": "P-Image-2",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "p-image-edit",
+    "name": "P-Image-Edit",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "qwen-image-3.0-pro",
+    "name": "Qwen Image 3.0 Pro",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "seedream-4",
+    "name": "Seedream 4",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "seedream-4.5",
+    "name": "Seedream 4.5",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "seedream-5.0-pro",
+    "name": "Seedream 5.0 Pro",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "seedream-5.5",
+    "name": "Seedream 5.5",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "wan2.7-image-edit",
+    "name": "Wan 2.7 Image Edit",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
     }
   }
 ]

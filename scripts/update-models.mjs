@@ -5,33 +5,35 @@ const LIST_URL = "https://hips.com/api/models";
 const LEVELS = ["minimal", "low", "medium", "high", "xhigh", "max"];
 // The most output asked for in one request: HIPS counts the requested output against the tokens per minute.
 const OUTPUT_CEILING = 32_000;
+// Where a model has a Certified pool, requests are pinned to it with fallback off.
+const CERTIFIED = { "x-hips-pool": "certified", "x-hips-fallback": "false" };
 
 const response = await fetch(process.argv[2] ?? LIST_URL);
 if (!response.ok) throw new Error(`model list: HTTP ${response.status}`);
 const { data } = await response.json();
 
-// Certified list prices, in micro-dollars per million tokens.
+// List prices in dollars per million tokens, by model and pool.
 const prices = new Map();
 for (const row of data.prices) {
   const special = ["batch", "plan", "setting", "scheduled", "decision_model"].some((key) => row[key]);
-  if (special || row.pool !== "certified" || row.unit !== "per_million_tokens" || row.pricing_mode !== "market") continue;
-  prices.set(row.model, { ...prices.get(row.model), [row.kind]: row.amount_micros / 1e6 });
+  if (special || row.unit !== "per_million_tokens" || row.pricing_mode !== "market") continue;
+  const key = `${row.model} ${row.pool ?? ""}`;
+  prices.set(key, { ...prices.get(key), [row.kind]: row.amount_micros / 1e6 });
 }
+const priceOf = (model) => ["certified", "", "community"].map((pool) => prices.get(`${model.id} ${pool}`)).find(Boolean);
+const certified = (model) => model.pools?.some((pool) => pool.pool === "certified");
+// The catalog names the route a model's tool loops keep their thinking on.
+const onMessages = (model) => model.agents?.agents?.opencode?.route === "/v1/messages";
 
-// Open-weight chat models that take tool calls in the Certified pool.
-const offered = data.models.filter((model) => {
-  const certified = model.pools?.find((pool) => pool.pool === "certified");
-  return (
+// Every live chat model that takes tool calls.
+const offered = data.models.filter(
+  (model) =>
     model.task === "chat" &&
     model.status === "live" &&
-    model.license?.id !== "proprietary" &&
-    !model.tags?.some((tag) => tag === "research" || tag === "nsfw") &&
-    !/uncensor|abliterat/.test(model.id) &&
-    certified?.supported_parameters.includes("tools") &&
-    prices.get(model.id)?.language_input !== undefined &&
-    prices.get(model.id)?.language_output !== undefined
-  );
-});
+    model.pools?.some((pool) => pool.supported_parameters?.includes("tools")) &&
+    priceOf(model)?.language_input !== undefined &&
+    priceOf(model)?.language_output !== undefined,
+);
 if (offered.length === 0) throw new Error("model list: no model to offer");
 
 /** A model's thinking control as Pi's levels. A level mapped to null is not offered. */
@@ -51,12 +53,14 @@ function thinking(model) {
 const models = offered
   .sort((a, b) => a.id.localeCompare(b.id))
   .map((model) => {
-    const price = prices.get(model.id);
+    const price = priceOf(model);
     const control = thinking(model);
+    const messages = onMessages(model);
     return {
       type: "chat",
       id: model.id,
       name: model.name.replace(/^[^:]+: /, ""),
+      ...(messages ? { api: "anthropic-messages", baseUrl: "https://ai.hips.com" } : {}),
       input: model.modalities.input.filter((kind) => kind === "text" || kind === "image"),
       contextWindow: model.limits.context_tokens,
       maxTokens: Math.min(model.limits.max_output_tokens, OUTPUT_CEILING, model.limits.context_tokens),
@@ -64,13 +68,43 @@ const models = offered
         input: price.language_input,
         output: price.language_output,
         cacheRead: price.language_input_cached ?? price.language_input,
-        cacheWrite: price.language_input,
+        cacheWrite: price.language_input_cache_write ?? price.language_input,
       },
+      ...(certified(model) ? { headers: CERTIFIED } : {}),
       ...control,
-      // The API has no `store` field.
-      compat: { supportsStore: false, ...(control.reasoning ? { supportsReasoningEffort: true } : {}) },
+      compat: messages
+        ? // The Messages route takes adaptive thinking and refuses per-tool eager streaming.
+          { supportsEagerToolInputStreaming: false, ...(control.reasoning ? { forceAdaptiveThinking: true } : {}) }
+        : // The API has no `store` field.
+          { supportsStore: false, ...(control.reasoning ? { supportsReasoningEffort: true } : {}) },
     };
   });
 
-await writeFile(new URL("../models.json", import.meta.url), `${JSON.stringify(models, null, 2)}\n`);
-console.log(`${models.length} models written`);
+// Image models. The host sends a prompt and reference images, never a mask.
+const needs = (model, task) =>
+  Object.entries(model.options ?? {})
+    .filter(([, option]) => option.required && (option.tasks?.includes(task) ?? true))
+    .map(([name]) => name);
+const can = (model, task) => needs(model, task).every((name) => ["prompt", "image", "aspect_ratio"].includes(name));
+const generates = (model) => model.task === "image_generation" && can(model, "image_generation");
+const edits = (model) => Boolean(model.options?.image) && (model.options.image.tasks?.includes("image_edit") ?? true) && can(model, "image_edit");
+
+const images = data.models
+  .filter((model) => model.status === "live" && ["image_generation", "image_edit"].includes(model.task))
+  .filter((model) => generates(model) || edits(model))
+  .sort((a, b) => a.id.localeCompare(b.id))
+  .map((model) => ({
+    type: "image",
+    id: model.id,
+    name: model.name.replace(/^[^:]+: /, ""),
+    api: "hips-images",
+    baseUrl: "https://ai.hips.com/v1",
+    input: edits(model) ? ["text", "image"] : ["text"],
+    output: ["image"],
+    // Billed per image, not per token.
+    cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+    ...(certified(model) ? { headers: CERTIFIED } : {}),
+  }));
+
+await writeFile(new URL("../models.json", import.meta.url), `${JSON.stringify([...models, ...images], null, 2)}\n`);
+console.log(`${models.length} chat and ${images.length} image models written`);
