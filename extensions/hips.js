@@ -1,5 +1,23 @@
 import { readFileSync } from "node:fs";
 
+import { LIST_URL, modelsFrom } from "../lib/catalog.js";
+
+// Pi waits for the extension, so a slow list must not hold up its start.
+const LIST_TIMEOUT_MS = 4_000;
+
+/** Today's models from HIPS's public list; the shipped copy where it cannot be read or Pi is offline. */
+async function currentModels() {
+  if (!process.env.PI_OFFLINE) {
+    try {
+      const response = await fetch(LIST_URL, { signal: AbortSignal.timeout(LIST_TIMEOUT_MS) });
+      if (response.ok) return modelsFrom((await response.json()).data);
+    } catch {
+      // Unreachable or unreadable: the shipped copy serves.
+    }
+  }
+  return JSON.parse(readFileSync(new URL("../models.json", import.meta.url), "utf8"));
+}
+
 /** The media type of a base64 image, read from its first bytes. */
 function mimeOf(data) {
   if (data.startsWith("/9j/")) return "image/jpeg";
@@ -48,13 +66,13 @@ async function generateImages(model, context, options) {
   return result;
 }
 
-export default function hips(pi) {
+export default async function hips(pi) {
   pi.registerProvider("hips", {
     name: "HIPS",
     baseUrl: "https://ai.hips.com/v1",
     apiKey: "$HIPS_API_KEY",
     api: "openai-completions",
-    models: JSON.parse(readFileSync(new URL("../models.json", import.meta.url), "utf8")),
+    models: await currentModels(),
     images: { "hips-images": { generateImages } },
   });
 }

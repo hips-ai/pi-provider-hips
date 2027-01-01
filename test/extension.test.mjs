@@ -5,8 +5,17 @@ import { test } from "node:test";
 import hips from "../extensions/hips.js";
 
 const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
-const registered = [];
-hips({ registerProvider: (id, config) => registered.push({ id, ...config }) });
+/** What the extension registers when Pi loads it. */
+async function register() {
+  const registered = [];
+  await hips({ registerProvider: (id, config) => registered.push({ id, ...config }) });
+  return registered;
+}
+
+// The tests below read the shipped list: no test reaches the network.
+process.env.PI_OFFLINE = "1";
+const shipped = JSON.parse(await readFile(new URL("../models.json", import.meta.url), "utf8"));
+const registered = await register();
 const [provider] = registered;
 const chat = provider.models.filter((model) => model.type === "chat");
 const pictures = provider.models.filter((model) => model.type === "image");
@@ -100,4 +109,81 @@ test("says why an image call failed", async () => {
   const { result } = await draw([{ type: "text", text: "x" }], { fetch: async () => new Response("no credit", { status: 402 }) });
   assert.equal(result.stopReason, "error");
   assert.equal(result.errorMessage, "HIPS images returned 402: no credit");
+});
+
+/** A public list with one model of each case. */
+function catalog() {
+  const model = (id, status, over = {}) => ({
+    id,
+    name: `Maker: ${id}`,
+    status,
+    task: "chat",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limits: { context_tokens: 100_000, max_output_tokens: 50_000 },
+    pools: [{ pool: "certified", supported_parameters: ["tools"] }],
+    ...over,
+  });
+  const price = (id, kind, amount_micros) => ({ model: id, pool: "certified", kind, amount_micros, unit: "per_million_tokens", pricing_mode: "market" });
+  const models = [
+    model("new-live", "live"),
+    model("new-preview", "preview"),
+    model("old", "retired"),
+    model("no-tools", "live", { pools: [{ pool: "certified", supported_parameters: [] }] }),
+    model("new-picture", "preview", { task: "image_generation", options: {} }),
+  ];
+  return { data: { models, prices: models.flatMap(({ id }) => [price(id, "language_input", 250_000), price(id, "language_output", 1_500_000)]) } };
+}
+
+/** Loads the extension against a stand-in `fetch`, not offline. */
+async function loadWith(stub) {
+  const real = globalThis.fetch;
+  const asked = [];
+  delete process.env.PI_OFFLINE;
+  globalThis.fetch = async (url, request) => {
+    asked.push({ url, ...request });
+    return stub();
+  };
+  try {
+    return { models: (await register())[0].models, asked };
+  } finally {
+    globalThis.fetch = real;
+    process.env.PI_OFFLINE = "1";
+  }
+}
+
+test("reads today's public list at start, without a key", async () => {
+  const { models, asked } = await loadWith(async () => new Response(JSON.stringify(catalog())));
+  assert.deepEqual(models.map((model) => model.id), ["new-live", "new-preview", "new-picture"]);
+  const [chatModel] = models;
+  assert.equal(chatModel.name, "new-live");
+  assert.equal(chatModel.contextWindow, 100_000);
+  assert.equal(chatModel.maxTokens, 32_000);
+  assert.deepEqual(chatModel.cost, { input: 0.25, output: 1.5, cacheRead: 0.25, cacheWrite: 0.25 });
+  assert.equal(asked.length, 1);
+  assert.equal(asked[0].url, "https://hips.com/api/models");
+  assert.equal(asked[0].headers, undefined);
+  assert.ok(asked[0].signal instanceof AbortSignal);
+});
+
+test("serves the shipped list where today's cannot be read", async () => {
+  const failures = {
+    unreachable: () => Promise.reject(new TypeError("fetch failed")),
+    "server error": async () => new Response("no", { status: 503 }),
+    "not a list": async () => new Response("<html>"),
+    "no model to offer": async () => new Response(JSON.stringify({ data: { models: [], prices: [] } })),
+  };
+  for (const [name, stub] of Object.entries(failures)) {
+    const { models } = await loadWith(stub);
+    assert.deepEqual(models, shipped, name);
+  }
+});
+
+test("asks nothing when Pi is offline", async () => {
+  const real = globalThis.fetch;
+  globalThis.fetch = async () => assert.fail("fetched while offline");
+  try {
+    assert.deepEqual((await register())[0].models, shipped);
+  } finally {
+    globalThis.fetch = real;
+  }
 });

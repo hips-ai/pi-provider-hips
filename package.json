@@ -1,6 +1,6 @@
 {
   "name": "@hips-ai/pi-provider-hips",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "HIPS (hips.com) as a model provider for Pi",
   "type": "module",
   "license": "MIT",
@@ -12,7 +12,7 @@
   },
   "bugs": "https://github.com/hips-ai/pi-provider-hips/issues",
   "keywords": ["pi-package", "hips", "inference", "llm", "provider"],
-  "files": ["extensions", "models.json"],
+  "files": ["extensions", "lib", "models.json"],
   "publishConfig": {
     "access": "public"
   },

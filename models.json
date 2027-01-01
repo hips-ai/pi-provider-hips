@@ -1065,6 +1065,41 @@
   },
   {
     "type": "chat",
+    "id": "qwen3.6-40b-uncensor",
+    "name": "Qwen3.6 40B Uncensored Thinking",
+    "input": [
+      "text",
+      "image"
+    ],
+    "contextWindow": 262144,
+    "maxTokens": 32000,
+    "cost": {
+      "input": 0.196,
+      "output": 2.94,
+      "cacheRead": 0.0196,
+      "cacheWrite": 0.196
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    },
+    "reasoning": true,
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": null,
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": null
+    },
+    "compat": {
+      "supportsStore": false,
+      "supportsReasoningEffort": true
+    }
+  },
+  {
+    "type": "chat",
     "id": "qwen3.8-27b",
     "name": "Qwen3.8 27B",
     "input": [
@@ -1436,6 +1471,54 @@
   },
   {
     "type": "image",
+    "id": "flux.2-klein-4b",
+    "name": "FLUX.2 klein 4B",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    }
+  },
+  {
+    "type": "image",
+    "id": "flux.2-klein-9b",
+    "name": "FLUX.2 klein 9B",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    }
+  },
+  {
+    "type": "image",
     "id": "ming-image-0.2-design",
     "name": "Ming Image 0.2 Design",
     "api": "hips-images",
@@ -1598,6 +1681,30 @@
   },
   {
     "type": "image",
+    "id": "qwen-image-edit-2511-20b",
+    "name": "Qwen Image Edit 2511",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
+    }
+  },
+  {
+    "type": "image",
     "id": "seedream-4",
     "name": "Seedream 4",
     "api": "hips-images",
@@ -1694,6 +1801,29 @@
       "output": 0,
       "cacheRead": 0,
       "cacheWrite": 0
+    }
+  },
+  {
+    "type": "image",
+    "id": "z-image-turbo-6.2b",
+    "name": "Z Image Turbo",
+    "api": "hips-images",
+    "baseUrl": "https://ai.hips.com/v1",
+    "input": [
+      "text"
+    ],
+    "output": [
+      "image"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "headers": {
+      "x-hips-pool": "certified",
+      "x-hips-fallback": "false"
     }
   }
 ]
